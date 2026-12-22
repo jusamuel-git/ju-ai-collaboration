@@ -1,7 +1,7 @@
 # AI 협업 상태 (초안 v0, 2026-12-23) — 설계: reviews/claude/2026-12-23_collab_state_design.md
 # 판단은 이 파일만 본다. 바꾼 쪽이 updated_at·updated_by 갱신 후 바로 commit/push.
 version: 0
-updated_at: "2026-12-23T04:10+09:00"  # 04:05 사용자 결정 반영
+updated_at: "2026-12-23T04:15+09:00"  # A01~A02 환경 갱신
 updated_by: claude
 
 rules:
@@ -120,6 +120,16 @@ user_tasks:
     why: 화면 클릭 없이 PC-B에서 직접 빌드·테스트·git
     blocking: [C6d-2]
     status: open
+  - id: UT-3
+    what: (Codex 사용 시) Codex 설치·로그인, GitHub CLI·Python 설치, AGENTS.md 규칙 — 도구 설치라 승인 필요
+    why: Codex 연계
+    blocking: []
+    status: open
+  - id: UT-4
+    what: PC-B 에 ju-ai-collaboration clone 여부
+    why: PC-B 의 Claude Code·Codex 가 state.yaml 을 직접 읽고 쓰기
+    blocking: []
+    status: open
   - id: UT-2
     what: 시험 DB(juprovider_test)·시험 계정(t_admin, t_operator, t_viewer, PCB-TEST-01) 생성 승인
     why: 저장·권한 시험을 실제 DB 없이 반복
@@ -132,8 +142,18 @@ unverified:
   - C6c 앱에서 가상 장치·오프라인 캐시
   - C6 마이그레이션 실패·복구(앱) — 자동 테스트로만 확인
 
-env:
-  executor: 클라우드 Claude + PC-B 화면 실행 (UT-1 후 PC-B Claude Code)
-  server: 8081 개발용 수동 기동 (재부팅 시 꺼짐, 2월 서버 도입 시 상시화)
+env:   # A01~A02 조사 2026-12-23 04:11 (reviews/claude/2026-12-23_a01_a02_result.md)
+  pc: PC-B JUSAMUEL (Windows 11 Pro 10.0.26300, 부팅 12/12)
+  executor: 클라우드 Claude + PC-B 화면 실행 (Claude Code 미설치 → UT-1)
+  claude_code: not_installed      # ~/.claude 폴더만 있음(데스크톱 앱), 로그인 흔적 없음
+  codex: not_installed            # ~/.codex 없음, gh·WSL·실제 Python 없음
+  tools: {git: 2.36.1, jdk: 21.0.1, maven: 3.9.11, node: 24.14.0, npm: 11.9.0, dotnet: 10.0.401, powershell: 5.1, python: none}
+  git_identity: global user.name 없음 (명령마다 -c 지정)
+  server: 8081 꺼짐 (12/12 재부팅 후), 2월 서버 도입 시 상시화
+  services: {jenkins_8080: up, mariadb: up, redis: up}
   test_db: 없음 (UT-2)
   ci: Jenkins main 수동 빌드만
+  repos:
+    juprovider: {branch: feature/c6-stabilize, head: f2e6d91, origin: f2e6d91, dirty: "package-lock.json (내용 차이 없음)", restore_base: f2e6d91, main: 4915759}
+    juproject: {branch: feature/user-role-filter, head: f0d5467, dirty: 0}
+    ju-ai-collaboration: PC-B 에 없음
