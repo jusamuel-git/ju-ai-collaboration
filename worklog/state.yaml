@@ -1,7 +1,7 @@
 # AI 협업 상태 (초안 v0, 2026-12-23) — 설계: reviews/claude/2026-12-23_collab_state_design.md
 # 판단은 이 파일만 본다. 바꾼 쪽이 updated_at·updated_by 갱신 후 바로 commit/push.
 version: 0
-updated_at: "2026-12-23T04:15+09:00"  # A01~A02 환경 갱신
+updated_at: "2026-12-23T04:28+09:00"  # VS Code 확장 설치
 updated_by: claude
 
 rules:
@@ -119,12 +119,13 @@ user_tasks:
     what: PC-B에 Claude Code 설치·로그인
     why: 화면 클릭 없이 PC-B에서 직접 빌드·테스트·git
     blocking: [C6d-2]
-    status: open
+    status: in_progress   # VS Code 확장 설치 완료(12/23 04:25). 남음: 사용자 로그인, (필요 시) 터미널 CLI
+    
   - id: UT-3
     what: (Codex 사용 시) Codex 설치·로그인, GitHub CLI·Python 설치, AGENTS.md 규칙 — 도구 설치라 승인 필요
     why: Codex 연계
     blocking: []
-    status: open
+    status: in_progress   # 12/23 사용자 지시로 VS Code Codex 확장 설치 완료. 남음: 로그인, AGENTS.md, gh·Python 여부(12/23 저녁 정리)
     claude_opinion: >-
       찬성 (12/23). 조건: ① 역할 분리 — Codex=설계·검토·state.yaml 갱신(reviews/chatgpt), Claude Code=구현·빌드·테스트.
       ② 한 단계에 실행 AI 1개(current.owner), 서로 다른 worktree·브랜치. ③ 두 도구 모두 승인 모드·샌드박스 사용,
@@ -150,8 +151,8 @@ unverified:
 env:   # A01~A02 조사 2026-12-23 04:11 (reviews/claude/2026-12-23_a01_a02_result.md)
   pc: PC-B JUSAMUEL (Windows 11 Pro 10.0.26300, 부팅 12/12)
   executor: 클라우드 Claude + PC-B 화면 실행 (Claude Code 미설치 → UT-1)
-  claude_code: not_installed      # ~/.claude 폴더만 있음(데스크톱 앱), 로그인 흔적 없음
-  codex: not_installed            # ~/.codex 없음, gh·WSL·실제 Python 없음
+  claude_code: vscode_extension_installed   # 12/23 04:25 anthropic.claude-code 2.1.356, 로그인 전. 터미널용 claude CLI 는 별도 설치 필요
+  codex: vscode_extension_installed         # 12/23 04:26 openai.chatgpt 26.1218.42203 (+ openai.codex-audio), 로그인 전. gh·WSL·실제 Python 없음
   tools: {git: 2.36.1, jdk: 21.0.1, maven: 3.9.11, node: 24.14.0, npm: 11.9.0, dotnet: 10.0.401, powershell: 5.1, python: none}
   git_identity: global user.name 없음 (명령마다 -c 지정)
   server: 8081 꺼짐 (12/12 재부팅 후), 2월 서버 도입 시 상시화
