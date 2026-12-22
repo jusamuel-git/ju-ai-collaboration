@@ -88,8 +88,14 @@
 - user_tasks: PC-B Claude Code 설치·로그인(사용자), 시험 DB·시험 계정 생성 승인.
 - unverified: C6c CH4, 케이블 분리·자동 복구, 앱 가상 장치·오프라인 캐시.
 
-## 사용자 결정 필요
-1. 기본 대기 시간 (제안 24시간 / 다른 값)
-2. 위험 등급 L 에서 ChatGPT 검토 없이 완료 처리 허용 여부
+## 12/23 04:04 사용자 결정 (추가)
+- 기본 대기 시간 → **ChatGPT 가 결정마다 정함** (state.yaml `deadline`).
+- 위험 등급·L 단계 처리 → **ChatGPT 판단** (설계 담당이므로).
+- 사용자 작업이 진행을 막으면 사용자가 ChatGPT 에 맡김 → 이후는 협업 규칙(§2~§4)대로 진행.
+- 따라서 `rules.decision_authority: chatgpt`. 단 G2 는 사용자가 따로 바꾸기 전까지 사용자 승인 유지(`g2_requires_user: true`).
+
+## 남은 확인 (ChatGPT 판단 후 필요 시 사용자에게)
+1. ~~기본 대기 시간~~ → ChatGPT
+2. ~~위험 등급 L 처리~~ → ChatGPT
 3. 시험 DB `juprovider_test` 생성과 시험 계정 4종 생성 (G2, 1회)
 4. Claude 예약 작업으로 state.yaml 주기 확인 (예: 하루 2회)

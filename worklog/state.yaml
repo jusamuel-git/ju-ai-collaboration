@@ -1,11 +1,14 @@
 # AI 협업 상태 (초안 v0, 2026-12-23) — 설계: reviews/claude/2026-12-23_collab_state_design.md
 # 판단은 이 파일만 본다. 바꾼 쪽이 updated_at·updated_by 갱신 후 바로 commit/push.
 version: 0
-updated_at: "2026-12-23T04:10+09:00"
+updated_at: "2026-12-23T04:10+09:00"  # 04:05 사용자 결정 반영
 updated_by: claude
 
 rules:
-  default_wait_hours: 24          # 제안값 (사용자 결정 대기)
+  # 12/23 04:04 사용자: 대기 시간·위험 등급 판단은 ChatGPT 가 정한다. 사용자 작업이 작업을 막으면 사용자가 ChatGPT 에 맡긴다.
+  decision_authority: chatgpt     # 결정의 권장안·대기 시간·위험 등급은 ChatGPT 가 정하고 이 파일에 기록
+  default_wait_hours: null        # ChatGPT 가 결정마다 deadline 으로 지정
+  g2_requires_user: true          # 사용자가 따로 바꾸기 전까지 G2(실DB·배포·main·서비스·계정·도구 설치)는 사용자 승인
   timeout_applies_to: reversible_non_g2
   retry_on_same_error: 1
 
@@ -79,7 +82,10 @@ decisions:
     gate: user_only                # 규칙 자체는 사용자가 정함
     raised_at: "2026-12-23"
     deadline: null
-    status: open
+    status: answered
+    answer: ChatGPT 결정으로 대체
+    answered_by: user
+    answered_at: "2026-12-23"
   - id: AUTO-2
     question: 위험 L 단계는 ChatGPT 검토 없이 완료 처리
     options: [허용, 항상 ChatGPT 검토]
@@ -88,13 +94,16 @@ decisions:
     gate: user_only
     raised_at: "2026-12-23"
     deadline: null
-    status: open
+    status: answered
+    answer: ChatGPT 판단으로 대체
+    answered_by: user
+    answered_at: "2026-12-23"
   - id: AUTO-3
     question: Claude 예약 작업으로 state.yaml 주기 확인
     options: [하루 2회, 하지 않음]
     recommended: 하루 2회
     reversible: true
-    gate: user_only
+    gate: user_only                # ChatGPT 가 판단해 사용자에게 요청
     raised_at: "2026-12-23"
     deadline: null
     status: open
