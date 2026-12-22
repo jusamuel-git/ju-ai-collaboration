@@ -125,6 +125,11 @@ user_tasks:
     why: Codex 연계
     blocking: []
     status: open
+    claude_opinion: >-
+      찬성 (12/23). 조건: ① 역할 분리 — Codex=설계·검토·state.yaml 갱신(reviews/chatgpt), Claude Code=구현·빌드·테스트.
+      ② 한 단계에 실행 AI 1개(current.owner), 서로 다른 worktree·브랜치. ③ 두 도구 모두 승인 모드·샌드박스 사용,
+      실DB·배포·main·비밀 값 금지 규칙을 AGENTS.md/CLAUDE.md 에 같게. ④ 자동 실행은 PC-B 작업 스케줄러가 owner 에 맞는
+      도구를 비대화식으로 호출 (Claude Code -p / codex exec 방식, 설치 후 동작 확인 필요).
   - id: UT-4
     what: PC-B 에 ju-ai-collaboration clone 여부
     why: PC-B 의 Claude Code·Codex 가 state.yaml 을 직접 읽고 쓰기
