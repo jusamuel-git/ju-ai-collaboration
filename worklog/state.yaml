@@ -1,0 +1,130 @@
+# AI 협업 상태 (초안 v0, 2026-12-23) — 설계: reviews/claude/2026-12-23_collab_state_design.md
+# 판단은 이 파일만 본다. 바꾼 쪽이 updated_at·updated_by 갱신 후 바로 commit/push.
+version: 0
+updated_at: "2026-12-23T04:10+09:00"
+updated_by: claude
+
+rules:
+  default_wait_hours: 24          # 제안값 (사용자 결정 대기)
+  timeout_applies_to: reversible_non_g2
+  retry_on_same_error: 1
+
+current:
+  stage: C6d-2
+  title: 서버 보강 (clearFields·재사용 패킷 복원·동작 중복 검사)
+  status: NEEDS_DECISION
+  owner: user
+  risk: M
+  instruction: reviews/claude/2026-12-01_c6d_design.md#8
+  base_branch: feature/c6-stabilize
+  base_head: f2e6d91
+  last_result: reviews/claude/2026-12-01_c6d_design.md
+  since: "2026-12-01"
+
+queue:
+  - C6d-3   # Vue 편집 UI
+  - C6d-4   # 보존·Desktop 연동 검증
+
+decisions:
+  - id: C6d-D1
+    question: 저장 시험용 DB
+    options: [같은 MariaDB에 juprovider_test 스키마(덤프 복원), 실제 DB 읽기만·저장 시험 생략]
+    recommended: juprovider_test 스키마
+    reversible: true
+    gate: G2                       # DB 생성이라 시간 경과 진행 안 함
+    raised_at: "2026-12-01"
+    deadline: null
+    status: open
+  - id: C6d-D2
+    question: 수집 설정 지우기 방식
+    options: [clearFields 추가(계약 v1 유지), 빈 값을 NULL로 해석]
+    recommended: clearFields 추가
+    reversible: true
+    gate: none
+    raised_at: "2026-12-01"
+    deadline: null                 # default_wait 확정 후 계산
+    status: open
+  - id: C6d-D3
+    question: 다시 사용 시 패킷
+    options: [packets 미전송이면 USE_YN=N 패킷 복원, 현행 유지]
+    recommended: 복원
+    reversible: true
+    gate: none
+    raised_at: "2026-12-01"
+    deadline: null
+    status: open
+  - id: C6d-D4
+    question: Vue 단위 테스트 도구
+    options: [이번엔 추가 안 함(lint·build·브라우저 E2E), vitest 추가]
+    recommended: 추가 안 함
+    reversible: true
+    gate: none
+    raised_at: "2026-12-01"
+    deadline: null
+    status: open
+  - id: C6d-D5
+    question: START/PAUSE/STOP 동작 중복
+    options: [그룹당 각 1개만(400), 허용]
+    recommended: 각 1개만
+    reversible: true
+    gate: none
+    raised_at: "2026-12-01"
+    deadline: null
+    status: open
+  - id: AUTO-1
+    question: 기본 대기 시간
+    options: [24시간, 12시간, 48시간]
+    recommended: 24시간
+    reversible: true
+    gate: user_only                # 규칙 자체는 사용자가 정함
+    raised_at: "2026-12-23"
+    deadline: null
+    status: open
+  - id: AUTO-2
+    question: 위험 L 단계는 ChatGPT 검토 없이 완료 처리
+    options: [허용, 항상 ChatGPT 검토]
+    recommended: 허용
+    reversible: true
+    gate: user_only
+    raised_at: "2026-12-23"
+    deadline: null
+    status: open
+  - id: AUTO-3
+    question: Claude 예약 작업으로 state.yaml 주기 확인
+    options: [하루 2회, 하지 않음]
+    recommended: 하루 2회
+    reversible: true
+    gate: user_only
+    raised_at: "2026-12-23"
+    deadline: null
+    status: open
+  # 12/23 답변 완료
+  - {id: AUTO-0a, question: PC-B Claude Code 설치, status: answered, answer: 허용, answered_by: user, answered_at: "2026-12-23"}
+  - {id: AUTO-0b, question: Jenkins feature CI, status: answered, answer: 나중에(확인에 필요하면 추가 가능), answered_by: user, answered_at: "2026-12-23"}
+  - {id: AUTO-0c, question: 관리자 계정, status: answered, answer: 목적별 세분, answered_by: user, answered_at: "2026-12-23"}
+  - {id: AUTO-0d, question: Tomcat 상시 구동, status: answered, answer: 2월 서버 도입 때, answered_by: user, answered_at: "2026-12-23"}
+  - {id: AUTO-0e, question: 권장안 시간 경과 진행, status: answered, answer: 허용, answered_by: user, answered_at: "2026-12-23"}
+
+user_tasks:
+  - id: UT-1
+    what: PC-B에 Claude Code 설치·로그인
+    why: 화면 클릭 없이 PC-B에서 직접 빌드·테스트·git
+    blocking: [C6d-2]
+    status: open
+  - id: UT-2
+    what: 시험 DB(juprovider_test)·시험 계정(t_admin, t_operator, t_viewer, PCB-TEST-01) 생성 승인
+    why: 저장·권한 시험을 실제 DB 없이 반복
+    blocking: [C6d-4]
+    status: open
+
+unverified:
+  - C6c CH4 값 없음 (CH1~3 만 수신)
+  - C6c 케이블 분리·자동 복구·재수집
+  - C6c 앱에서 가상 장치·오프라인 캐시
+  - C6 마이그레이션 실패·복구(앱) — 자동 테스트로만 확인
+
+env:
+  executor: 클라우드 Claude + PC-B 화면 실행 (UT-1 후 PC-B Claude Code)
+  server: 8081 개발용 수동 기동 (재부팅 시 꺼짐, 2월 서버 도입 시 상시화)
+  test_db: 없음 (UT-2)
+  ci: Jenkins main 수동 빌드만
