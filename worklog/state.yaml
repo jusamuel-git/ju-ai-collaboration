@@ -154,6 +154,6 @@ env:   # A01~A02 조사 2026-12-23 04:11 (reviews/claude/2026-12-23_a01_a02_resu
   test_db: 없음 (UT-2)
   ci: Jenkins main 수동 빌드만
   repos:
-    juprovider: {branch: feature/c6-stabilize, head: f2e6d91, origin: f2e6d91, dirty: "package-lock.json (내용 차이 없음)", restore_base: f2e6d91, main: 4915759}
+    juprovider: {branch: feature/c6-stabilize, head: f2e6d91, origin: f2e6d91, dirty: "package-lock.json (내용 차이 없음)", restore_base: f2e6d91, main: "4915759"}
     juproject: {branch: feature/user-role-filter, head: f0d5467, dirty: 0}
     ju-ai-collaboration: PC-B 에 없음
