@@ -1,7 +1,7 @@
 # AI 협업 상태 (초안 v0, 2026-12-23) — 설계: reviews/claude/2026-12-23_collab_state_design.md
 # 판단은 이 파일만 본다. 바꾼 쪽이 updated_at·updated_by 갱신 후 바로 commit/push.
 version: 0
-updated_at: "2026-12-25T10:57+09:00"  # Claude Code CLI 설치
+updated_at: "2026-12-25T11:00+09:00"  # Codex 확인
 updated_by: claude
 
 rules:
@@ -151,8 +151,8 @@ unverified:
 env:   # A01~A02 조사 2026-12-23 04:11 (reviews/claude/2026-12-23_a01_a02_result.md)
   pc: PC-B JUSAMUEL (Windows 11 Pro 10.0.26300, 부팅 12/12)
   executor: 클라우드 Claude + PC-B 화면 실행 (Claude Code 미설치 → UT-1)
-  claude_code: installed_login_pending   # 12/25 10:55 VS Code 확장 2.1.356 동작(로그인 화면 표시) + 터미널 CLI 2.1.358 (%USERPROFILE%\.local\bin, 사용자 PATH 추가). 로그인 전
-  codex: vscode_extension_installed         # 12/23 04:26 openai.chatgpt 26.1218.42203 (+ openai.codex-audio), 로그인 전. gh·WSL·실제 Python 없음
+  claude_code: installed_logged_in   # 12/25 VS Code 확장 2.1.356 로그인 완료(사용자), 터미널 CLI 2.1.358
+  codex: vscode_extension_login_pending   # 12/25 11:00 확인: Codex 사이드바 정상, "Sign in with ChatGPT" 화면. 터미널 codex CLI 없음
   tools: {git: 2.36.1, jdk: 21.0.1, maven: 3.9.11, node: 24.14.0, npm: 11.9.0, dotnet: 10.0.401, powershell: 5.1, python: none}
   git_identity: global user.name 없음 (명령마다 -c 지정)
   server: 8081 꺼짐 (12/12 재부팅 후), 2월 서버 도입 시 상시화
