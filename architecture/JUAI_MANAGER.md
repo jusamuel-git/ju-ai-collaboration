@@ -2,7 +2,14 @@
 
 - 상태: **기준 설계**. 앞선 문서는 이력이다: [v0.1](../reviews/claude/2026-12-25_juai_manager_design.md) · [v0.2](../reviews/claude/2026-12-25_juai_manager_design_v0.2.md) · [B1·B2 결과](../reviews/claude/2026-12-25_b1_b2_cli_result.md) · [v0.3](../reviews/claude/2026-12-25_juai_manager_design_v0.3.md). 이 문서와 다르면 이 문서를 따른다.
 - 작성: Claude. 사용자가 착수를 지시했다(12/25 12:05). ChatGPT 검토 항목(v0.2·v0.3)을 반영했다.
-- 결정: O15~O20 ([decisions/CURRENT.md](../decisions/CURRENT.md)).
+- 결정: O15~O21 ([decisions/CURRENT.md](../decisions/CURRENT.md)).
+- **구현 보정 (12/25, 구현 기준 = 이 문서 + 비공개 저장소 `ju-ai-manager/docs/DESIGN_NOTES.md`)**:
+  - D1 공유 저장소가 **공개**라서 운영 데이터(`jobs/`·`approvals/`·`history/`·알림·검토 묶음)는 **비공개 `ju-ai-manager`의 `ops` 브랜치**에 둔다. 아래 §7의 경로는 ops 기준으로 읽는다.
+  - D2 설정은 YAML 대신 JSON으로 하고, 외부 패키지 없이 자체 시험 실행기를 쓴다.
+  - D3 중복 실행은 뮤텍스 대신 배타 잠금 파일로 막는다.
+  - D5 Claude는 편집만 하고 commit·push는 Manager만 한다.
+  - D7 스케줄러는 `conhost --headless`로 실행한다.
+  - D8 검토 의견이 2회째 불일치하면 MVP에서는 사용자에게 알린다.
 
 ## 1. 목적과 범위
 - 목적: 사용자가 며칠~몇 주 확인하지 못해도 AI 협업 개발이 계속되고, 멈추거나 장애가 나면 스스로 재개하게 한다. 사용자가 할 일은 G2 승인과 해결되지 않은 위험 문제뿐이다.
