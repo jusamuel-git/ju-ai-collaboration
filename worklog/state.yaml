@@ -14,14 +14,14 @@ rules:
 
 current:
   stage: JUAI-2
-  title: JuAI Manager 검증 V1~V12 (V1 PASS, 다음 T1 로 V2~V5·V8)
+  title: JuAI Manager 검증 V1~V12 (V1·V3·V5·V8 PASS, V2 부분, V4 수정 후 확인 중)
   status: IN_PROGRESS
   owner: claude
   risk: M
   instruction: architecture/JUAI_MANAGER.md#10
-  last_result: reviews/claude/2026-12-25_juai_mvp_v1_result.md
+  last_result: reviews/claude/2026-12-25_juai_v2_v8_result.md
   since: "2026-12-25"
-  done: [JUAI-0, JUAI-1, V1]   # V6·V7·V9~V12 는 자동 시험(Fake) PASS, PC-B 실환경 확인은 T1 과 함께
+  done: [JUAI-0, JUAI-1, V1, V3, V5, V8]   # V6·V7·V9~V12 는 자동 시험(Fake) PASS, PC-B 실환경 확인은 T1 과 함께
 
 queue:
   - JUAI-3  # 정식 등록 A10 + C6d 적용 (§11)
