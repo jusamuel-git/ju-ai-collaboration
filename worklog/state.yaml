@@ -160,7 +160,8 @@ env:   # A01~A02 조사 2026-12-23 04:11 (reviews/claude/2026-12-23_a01_a02_resu
   pc: PC-B JUSAMUEL (Windows 11 Pro 10.0.26300, 부팅 12/12)
   executor: 적응 기간 = 클라우드 Claude·ChatGPT(브라우저·데스크톱) / 목표 = PC-B VS Code Claude Code·Codex (O14)
   claude_code: installed_logged_in   # 12/25 VS Code 확장 2.1.356 로그인 완료(사용자), 터미널 CLI 2.1.358
-  codex: vscode_extension_login_pending   # 12/25 11:00 확인: Codex 사이드바 정상, "Sign in with ChatGPT" 화면. 터미널 codex CLI 없음
+  codex: logged_in_headless_readonly_ok   # 12/25 B2: 확장 내장 codex.exe 0.180.0-alpha.5.1, exec --json·read-only·잠금 PASS, workspace-write FAIL(Windows 샌드박스 미구성)
+  claude_code_headless: ok   # 12/25 B1: -p JSON·종료코드·Edit(./**) 권한·잠금 PASS
   tools: {git: 2.36.1, jdk: 21.0.1, maven: 3.9.11, node: 24.14.0, npm: 11.9.0, dotnet: 10.0.401, powershell: 5.1, python: none}
   git_identity: global user.name 없음 (명령마다 -c 지정)
   server: 8081 꺼짐 (12/12 재부팅 후), 2월 서버 도입 시 상시화
