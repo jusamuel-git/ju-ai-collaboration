@@ -21,6 +21,10 @@
 | O14 | 실행 환경 전환: 적응 기간에는 브라우저·데스크톱(ChatGPT, Claude)으로 진행하고, 전체 루틴이 PC-B VS Code 의 Codex·Claude Code 에서 돌아가는 것이 확인되면 그곳에서 직접 진행. 데스크톱 앱은 이후 원격 확인용 | 12/25 |
 | O15 | AI 역할: Codex 는 읽기 전용(설계·지시·코드 검토), Claude Code 는 구현. Codex 쓰기 모드(Windows 샌드박스 구성)와 Codex CLI 별도 설치는 하지 않음 (B1·B2 결과 승인) | 12/25 |
 | O16 | 재부팅·로그아웃 상태 실행은 후속 단계(2월 서버 도입 때 검토). 현재 범위는 로그온 + 화면 잠금 상태 무인 실행 | 12/25 |
+| O17 | JuAI Manager 는 ASDP JuProvider 제품군의 **독립 실행 제품** (별도 비공개 저장소 `ju-ai-manager`, JuProvider 런타임 비의존, C# .NET 10). 기준 설계 [architecture/JUAI_MANAGER.md](../architecture/JUAI_MANAGER.md) v1.0 (v0.1~v0.3 통합) | 12/25 |
+| O18 | 웹 UI·다중 서버·상용 제품화는 후속 단계 (MVP 범위 밖) | 12/25 |
+| O19 | 진행 순서: 묶음 승인 BND-1 → MVP 구현 → V1~V12 검증 → 정식 등록 → **JuProvider C6d 자동 개발에 즉시 적용** | 12/25 |
+| O20 | 권한: Codex·AI CLI 는 push 하지 않고 Manager 만 push. 실DB 접속 정보는 Manager·AI 어디에도 두지 않음. 프로젝트 설정·AI 어댑터는 코드 밖 설정/플러그인 구조 | 12/25 |
 
 ## 아키텍처 (v1.2 기준 + 사용자 결정)
 | # | 결정 | 일자 |

@@ -1,7 +1,7 @@
 # AI 협업 상태 (초안 v0, 2026-12-23) — 설계: reviews/claude/2026-12-23_collab_state_design.md
 # 판단은 이 파일만 본다. 바꾼 쪽이 updated_at·updated_by 갱신 후 바로 commit/push.
 version: 0
-updated_at: "2026-12-25T11:00+09:00"  # Codex 확인
+updated_at: "2026-12-25T12:10+09:00"  # JuAI Manager v1.0 착수안
 updated_by: claude
 
 rules:
@@ -13,20 +13,38 @@ rules:
   retry_on_same_error: 1
 
 current:
-  stage: C6d-2
-  title: 서버 보강 (clearFields·재사용 패킷 복원·동작 중복 검사)
-  status: NEEDS_DECISION
+  stage: JUAI-0
+  title: JuAI Manager 착수 준비 (묶음 승인 BND-1, 저장소·도구)
+  status: NEEDS_USER
   owner: user
   risk: M
-  instruction: reviews/claude/2026-12-01_c6d_design.md#8
-  base_branch: feature/c6-stabilize
-  base_head: f2e6d91
-  last_result: reviews/claude/2026-12-01_c6d_design.md
-  since: "2026-12-01"
+  instruction: architecture/JUAI_MANAGER.md#13
+  last_result: architecture/JUAI_MANAGER.md
+  since: "2026-12-25"
 
 queue:
+  - JUAI-1  # MVP 구현 (architecture/JUAI_MANAGER.md §9)
+  - JUAI-2  # 검증 V1~V12 (§10)
+  - JUAI-3  # 정식 등록 A10 + C6d 적용 (§11)
+  - C6d-2   # 서버 보강 — JUAI-3 이후 Manager 로 진행 (결정 D1~D5 필요)
   - C6d-3   # Vue 편집 UI
   - C6d-4   # 보존·Desktop 연동 검증
+
+parked:   # JUAI-3 전까지 보류
+  - stage: C6d-2
+    title: 서버 보강 (clearFields·재사용 패킷 복원·동작 중복 검사)
+    status: NEEDS_DECISION
+    instruction: reviews/claude/2026-12-01_c6d_design.md#8
+    base_branch: feature/c6-stabilize
+    base_head: f2e6d91
+    since: "2026-12-01"
+
+approvals_pending:
+  - id: BND-1
+    items: [R1, A1, A4, A5, A6, A7, A8, A9, T1, A10]   # 내용: architecture/JUAI_MANAGER.md §13
+    note: A10 은 V1~V12 PASS 후에만 실행. A2(Codex CLI)·Codex 샌드박스는 삭제(O15)
+    requested_at: "2026-12-25T12:10+09:00"
+    status: open
 
 decisions:
   - id: C6d-D1
@@ -108,13 +126,13 @@ decisions:
     deadline: null
     status: open
   # JuAI Manager (12/25 설계 v0.1: reviews/claude/2026-12-25_juai_manager_design.md)
-  - {id: M1, question: Manager 만드는 주체, recommended: AI 개발·사용자는 설계·묶음 승인, reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "v0.1 조건부 승인(12/25), v0.2 반영"}
-  - {id: M2, question: 기술, recommended: C# .NET 10 콘솔 + 작업 스케줄러, reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "v0.1 조건부 승인(12/25), v0.2 반영"}
-  - {id: M3, question: 저장소, recommended: 새 비공개 저장소 ju-ai-manager, reversible: true, gate: G2, raised_at: "2026-12-25", status: answered, answer: "v0.1 조건부 승인(12/25), v0.2 반영"}
-  - {id: M4, question: 승인·알림 통로, recommended: GitHub Issue + 휴대폰 앱, reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "v0.1 조건부 승인(12/25), v0.2 반영"}
-  - {id: M5, question: Phase 0 묶음 승인, recommended: "시험 DB·계정 4종, Codex CLI·GitHub CLI 설치, PC-B 공유 저장소 clone, ju-ai-manager 저장소 생성", reversible: false, gate: G2, raised_at: "2026-12-25", status: open, detail: "v0.3 §9: A2 삭제, T1(임시 시험 스케줄러) 신규. 대기: A1·A3~A10·T1"}
-  - {id: M6, question: 운영 조건, recommended: 2월까지 PC-B 켜 두기·잠자기 끄기·로그온 유지, reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "v0.1 조건부 승인(12/25), v0.2 반영"}
-  - {id: M7, question: state.yaml 단일 기록자, recommended: Manager (그 전까지는 AI 직접), reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "v0.1 조건부 승인(12/25), v0.2 반영"}
+  - {id: M1, question: Manager 만드는 주체, recommended: AI 개발·사용자는 설계·묶음 승인, reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "승인 → v1.0 확정 (O17~O20)"}
+  - {id: M2, question: 기술, recommended: C# .NET 10 콘솔 + 작업 스케줄러, reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "승인 → v1.0 확정 (O17~O20)"}
+  - {id: M3, question: 저장소, recommended: 새 비공개 저장소 ju-ai-manager, reversible: true, gate: G2, raised_at: "2026-12-25", status: answered, answer: "승인 → v1.0 확정 (O17~O20)"}
+  - {id: M4, question: 승인·알림 통로, recommended: GitHub Issue + 휴대폰 앱, reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "승인 → v1.0 확정 (O17~O20)"}
+  - {id: M5, question: Phase 0 묶음 승인, recommended: "시험 DB·계정 4종, Codex CLI·GitHub CLI 설치, PC-B 공유 저장소 clone, ju-ai-manager 저장소 생성", reversible: false, gate: G2, raised_at: "2026-12-25", status: answered, detail: "BND-1 로 대체 (approvals_pending)"}
+  - {id: M6, question: 운영 조건, recommended: 2월까지 PC-B 켜 두기·잠자기 끄기·로그온 유지, reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "승인 → v1.0 확정 (O17~O20)"}
+  - {id: M7, question: state.yaml 단일 기록자, recommended: Manager (그 전까지는 AI 직접), reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "승인 → v1.0 확정 (O17~O20)"}
   # 12/23 답변 완료
   - {id: AUTO-0a, question: PC-B Claude Code 설치, status: answered, answer: 허용, answered_by: user, answered_at: "2026-12-23"}
   - {id: AUTO-0b, question: Jenkins feature CI, status: answered, answer: 나중에(확인에 필요하면 추가 가능), answered_by: user, answered_at: "2026-12-23"}
@@ -171,4 +189,5 @@ env:   # A01~A02 조사 2026-12-23 04:11 (reviews/claude/2026-12-23_a01_a02_resu
   repos:
     juprovider: {branch: feature/c6-stabilize, head: f2e6d91, origin: f2e6d91, dirty: "package-lock.json (내용 차이 없음)", restore_base: f2e6d91, main: "4915759"}
     juproject: {branch: feature/user-role-filter, head: f0d5467, dirty: 0}
-    ju-ai-collaboration: PC-B 에 없음
+    ju-ai-collaboration: PC-B 에 없음 (A4)
+    ju-ai-manager: 미생성 (R1)

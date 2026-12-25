@@ -1,18 +1,14 @@
-# 지금 할 일 (2026-10-28 08:30 기준 — 오늘 작업 PC는 PC-A, PC-B는 저녁 정리)
+# 지금 할 일 (2026-12-25 12:10 기준 — 작업 PC는 PC-B)
 
-> **우선 작업 (10/28 09:12 사용자 지시): 금요일(10/30) 17시까지 Protocol CRUD 안정화.** 신규 기능 확대 중단.
-> 기준: PR-1 `02ab18c` · PR-2 `157635a` · PR-3 `1d1c1ab` (`feature/protocol-ref`), SEC-S1 `4187280` (별도 브랜치).
-> 보류(금요일 이후): SYSINFO-02(계획 검토 완료), SYNC-01, Designer, Updater. main merge/push·실제 DB 06 적용은 사용자 승인 전 금지.
+> **우선 작업: JuAI Manager 착수** ([설계 v1.0](../architecture/JUAI_MANAGER.md)). 사용자 묶음 승인 BND-1 후 MVP 구현 → V1~V12 검증 → 정식 운영 → JuProvider C6d 자동 개발 적용.
+> 복원 기준: juprovider `feature/c6-stabilize` @ `f2e6d91`. main 병합·실DB·WAR 배포·Tomcat 서비스 전환은 별도 승인 전 금지.
 
-단계 계획: v1.3 — ENV-0 → JU-0A → JU-0B → SYS-01 → JU-1A → JU-1B → JU-1C ✅ → JU-1c Desktop ✅ → **Protocol Reference Implementation — PR-1 `02ab18c` + PR-2 `157635a` 원격 브랜치 `feature/protocol-ref` (**PC-B 재현 PASS**), PR-3 보류**
+단계: JUAI-0(승인·준비) → JUAI-1(MVP) → JUAI-2(검증) → JUAI-3(운영·C6d 적용) / C6d-2 → C6d-3 → C6d-4 (JUAI-3 이후)
 
 ## 대기 중
 | 담당 | 내용 |
 |---|---|
-| 사용자 | **JuAI Manager v0.3 + 검증 계획 V1~V12 (12/25)** [v0.3](../reviews/claude/2026-12-25_juai_manager_design_v0.3.md) — 로그온+잠금 상태 스케줄러 실행 계약, Codex read-only·Claude 구현(O15), 결과 판정·무한 반복 방지 표, 장애 유형별 처리, 30~60분 연속 시험 묶음, 재부팅·로그아웃 분리(O16). 다음: Manager 시제품 → 승인 불필요 시험(V1·V6·V7·V9~V12). **대기: T1(임시 시험 스케줄러)·A9(잠자기 끄기) 승인** |
-| 사용자 | **B1·B2 CLI 검증 (12/25)** [결과](../reviews/claude/2026-12-25_b1_b2_cli_result.md) — Claude Code: 인증·비대화식·JSON·종료코드·권한(`Edit(./**)`)·잠금 상태 PASS. Codex(확장 내장 CLI): 인증·비대화식·JSONL·종료코드·read-only·잠금 PASS, **workspace-write FAIL(Windows 샌드박스 미구성)** → Codex는 read-only 역할 권장. 거부도 exit 0이라 판정은 JSON·산출물로 |
-| 사용자 | **JuAI Manager v0.2 + Phase 0 목록 (12/25)** [v0.2](../reviews/claude/2026-12-25_juai_manager_design_v0.2.md) — 5분 tick·연속 처리, 4중 중복 방지, 주체별 권한(ruleset·토큰 분리·사후 검사), 해시 승인 검증, 검토 묶음+예약 검토, 파괴 금지 복구·STOP. **대기: A1~A10 묶음 승인** |
-| 사용자 | **JuAI Manager 초기 설계 v0.1 (12/25)** [설계](../reviews/claude/2026-12-25_juai_manager_design.md) — 작업 스케줄러가 30분마다 깨우는 C# 콘솔. 단일 상태 기록자, 한 번에 1작업·작업별 worktree, 프로그램 검증(빌드·등급·근거), 저널 기반 재개, AI 별 쿨다운·일일 한도, G2 묶음 승인 + GitHub Issue 승인·알림. v2 검토 7항목 반영. **오늘 결정: M1~M7** |
+| 사용자 | **JuAI Manager 설계 v1.0 확정 (12/25 12:10)** [설계](../architecture/JUAI_MANAGER.md) — v0.1~v0.3·B1·B2 통합. 독립 제품(O17), 모듈 구조·프로젝트 설정·`IAgent` 확장·권한 8층·상태/승인 이력(history 추가만), MVP 범위, V1~V12, C6d 적용 계획, 후속 분리(O18). 이력: [v0.1](../reviews/claude/2026-12-25_juai_manager_design.md) · [v0.2](../reviews/claude/2026-12-25_juai_manager_design_v0.2.md) · [B1·B2](../reviews/claude/2026-12-25_b1_b2_cli_result.md) · [v0.3](../reviews/claude/2026-12-25_juai_manager_design_v0.3.md). **대기: BND-1 묶음 승인 (R1·A1·A4~A10·T1)** |
 | ChatGPT | **협업 규칙 v2.0 역할 안 — Claude 독립 검토 (12/25)** [검토](../reviews/claude/2026-12-25_collab_v2_review.md) — 방향 동의(설계·검토, 구현·코드검토를 다른 회사 모델로 교차). 보완 7가지: 등급 지정·자동 상향, 근거 필수 칸, Codex 재실행 검증, 불일치 1회 반박 후 사용자, 브라우저 AI 깨우기(파일·예약), 실행자 1명·worktree, 자동 처리 범위 축소. 다음: ChatGPT 가 v2.0 문서화 |
 | 사용자 | **Claude Code 확인·CLI 설치 (12/25 10:55)** — VS Code 확장 `anthropic.claude-code` 2.1.356 정상(VS Code 재시작 후 Claude Code 패널·로그인 화면 표시, 12/23 당시 VS Code 미재시작으로 안 보였던 것으로 추정). 터미널용 CLI 2.1.358 공식 설치(`%USERPROFILE%\.local\bin`, 설치 프로그램이 PATH 를 안 넣어 사용자 PATH 에 추가). **남은 일: 사용자 로그인(Claude.ai 구독), Codex 로그인** |
 | 사용자 | **VS Code 에 Claude Code·Codex 확장 설치 (12/23 04:26)** — `anthropic.claude-code` 2.1.356, `openai.chatgpt` 26.1218.42203(+`openai.codex-audio`). 로그인 전. 터미널용 CLI 는 미설치. **12/23 저녁: 사용자 로그인 → 협업 규칙·자동 실행·최종 빌드 구성 정리** |
