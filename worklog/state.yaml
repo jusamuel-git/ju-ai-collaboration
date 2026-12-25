@@ -112,7 +112,7 @@ decisions:
   - {id: M2, question: 기술, recommended: C# .NET 10 콘솔 + 작업 스케줄러, reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "v0.1 조건부 승인(12/25), v0.2 반영"}
   - {id: M3, question: 저장소, recommended: 새 비공개 저장소 ju-ai-manager, reversible: true, gate: G2, raised_at: "2026-12-25", status: answered, answer: "v0.1 조건부 승인(12/25), v0.2 반영"}
   - {id: M4, question: 승인·알림 통로, recommended: GitHub Issue + 휴대폰 앱, reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "v0.1 조건부 승인(12/25), v0.2 반영"}
-  - {id: M5, question: Phase 0 묶음 승인, recommended: "시험 DB·계정 4종, Codex CLI·GitHub CLI 설치, PC-B 공유 저장소 clone, ju-ai-manager 저장소 생성", reversible: false, gate: G2, raised_at: "2026-12-25", status: open, detail: "v0.2 §9 A1~A10 묶음 승인 대기"}
+  - {id: M5, question: Phase 0 묶음 승인, recommended: "시험 DB·계정 4종, Codex CLI·GitHub CLI 설치, PC-B 공유 저장소 clone, ju-ai-manager 저장소 생성", reversible: false, gate: G2, raised_at: "2026-12-25", status: open, detail: "v0.3 §9: A2 삭제, T1(임시 시험 스케줄러) 신규. 대기: A1·A3~A10·T1"}
   - {id: M6, question: 운영 조건, recommended: 2월까지 PC-B 켜 두기·잠자기 끄기·로그온 유지, reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "v0.1 조건부 승인(12/25), v0.2 반영"}
   - {id: M7, question: state.yaml 단일 기록자, recommended: Manager (그 전까지는 AI 직접), reversible: true, gate: user_only, raised_at: "2026-12-25", status: answered, answer: "v0.1 조건부 승인(12/25), v0.2 반영"}
   # 12/23 답변 완료

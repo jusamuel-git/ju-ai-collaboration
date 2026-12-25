@@ -9,6 +9,7 @@
 ## 대기 중
 | 담당 | 내용 |
 |---|---|
+| 사용자 | **JuAI Manager v0.3 + 검증 계획 V1~V12 (12/25)** [v0.3](../reviews/claude/2026-12-25_juai_manager_design_v0.3.md) — 로그온+잠금 상태 스케줄러 실행 계약, Codex read-only·Claude 구현(O15), 결과 판정·무한 반복 방지 표, 장애 유형별 처리, 30~60분 연속 시험 묶음, 재부팅·로그아웃 분리(O16). 다음: Manager 시제품 → 승인 불필요 시험(V1·V6·V7·V9~V12). **대기: T1(임시 시험 스케줄러)·A9(잠자기 끄기) 승인** |
 | 사용자 | **B1·B2 CLI 검증 (12/25)** [결과](../reviews/claude/2026-12-25_b1_b2_cli_result.md) — Claude Code: 인증·비대화식·JSON·종료코드·권한(`Edit(./**)`)·잠금 상태 PASS. Codex(확장 내장 CLI): 인증·비대화식·JSONL·종료코드·read-only·잠금 PASS, **workspace-write FAIL(Windows 샌드박스 미구성)** → Codex는 read-only 역할 권장. 거부도 exit 0이라 판정은 JSON·산출물로 |
 | 사용자 | **JuAI Manager v0.2 + Phase 0 목록 (12/25)** [v0.2](../reviews/claude/2026-12-25_juai_manager_design_v0.2.md) — 5분 tick·연속 처리, 4중 중복 방지, 주체별 권한(ruleset·토큰 분리·사후 검사), 해시 승인 검증, 검토 묶음+예약 검토, 파괴 금지 복구·STOP. **대기: A1~A10 묶음 승인** |
 | 사용자 | **JuAI Manager 초기 설계 v0.1 (12/25)** [설계](../reviews/claude/2026-12-25_juai_manager_design.md) — 작업 스케줄러가 30분마다 깨우는 C# 콘솔. 단일 상태 기록자, 한 번에 1작업·작업별 worktree, 프로그램 검증(빌드·등급·근거), 저널 기반 재개, AI 별 쿨다운·일일 한도, G2 묶음 승인 + GitHub Issue 승인·알림. v2 검토 7항목 반영. **오늘 결정: M1~M7** |
