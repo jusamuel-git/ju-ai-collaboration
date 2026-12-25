@@ -9,6 +9,7 @@
 ## 대기 중
 | 담당 | 내용 |
 |---|---|
+| ChatGPT | **협업 규칙 v2.0 역할 안 — Claude 독립 검토 (12/25)** [검토](../reviews/claude/2026-12-25_collab_v2_review.md) — 방향 동의(설계·검토, 구현·코드검토를 다른 회사 모델로 교차). 보완 7가지: 등급 지정·자동 상향, 근거 필수 칸, Codex 재실행 검증, 불일치 1회 반박 후 사용자, 브라우저 AI 깨우기(파일·예약), 실행자 1명·worktree, 자동 처리 범위 축소. 다음: ChatGPT 가 v2.0 문서화 |
 | 사용자 | **Claude Code 확인·CLI 설치 (12/25 10:55)** — VS Code 확장 `anthropic.claude-code` 2.1.356 정상(VS Code 재시작 후 Claude Code 패널·로그인 화면 표시, 12/23 당시 VS Code 미재시작으로 안 보였던 것으로 추정). 터미널용 CLI 2.1.358 공식 설치(`%USERPROFILE%\.local\bin`, 설치 프로그램이 PATH 를 안 넣어 사용자 PATH 에 추가). **남은 일: 사용자 로그인(Claude.ai 구독), Codex 로그인** |
 | 사용자 | **VS Code 에 Claude Code·Codex 확장 설치 (12/23 04:26)** — `anthropic.claude-code` 2.1.356, `openai.chatgpt` 26.1218.42203(+`openai.codex-audio`). 로그인 전. 터미널용 CLI 는 미설치. **12/23 저녁: 사용자 로그인 → 협업 규칙·자동 실행·최종 빌드 구성 정리** |
 | ChatGPT | **A01~A02 환경·저장소 조사 완료 (12/23 04:11)** [결과](../reviews/claude/2026-12-23_a01_a02_result.md) — PC-B: Claude Code·Codex·gh·WSL·실제 Python 미설치, Node 24·.NET 10·JDK 21·Maven 있음. 8081 꺼짐(12/12 재부팅). juprovider `feature/c6-stabilize` @ f2e6d91 = origin, 내용 변경 없음(복원 기준 확인), main 4915759 ff 가능. juproject `feature/user-role-filter` @ f0d5467 깨끗. 공유 저장소는 PC-B 에 없음. `state.yaml` env 갱신. 다음: ChatGPT 가 UT-1(Claude Code 설치)·UT-3(Codex)·UT-4(clone) 판단 |
