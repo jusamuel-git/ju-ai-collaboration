@@ -8,6 +8,7 @@
 ## 대기 중
 | 담당 | 내용 |
 |---|---|
+| 사용자 | **V4 확인 PASS (12/25 23:16)** — TR-4·TR-8 Done(F5·F6 수정 확인). **A10 미등록**: 남은 조건 = V2 Chrome 종료 상태, 실환경 V7·V11·V12, **A5 main 보호 규칙(사용자)** |
 | Claude | **JUAI-2 V2~V5·V8 (12/25 23:00)** [결과](../reviews/claude/2026-12-25_juai_v2_v8_result.md) — 잠금 60분 무인 실행: V3·V5·V8 PASS, V2 부분(Chrome 열림), V4 조건부(엔진 버그 F5 수정, 일일 한도 F6 조정). T1 삭제 완료. 다음: 수정본 확인 실행 → A10 조건 확인 |
 | Claude | **JUAI-0·1 완료, V1 PASS (12/25 13:10)** [결과](../reviews/claude/2026-12-25_juai_mvp_v1_result.md) — 비공개 `ju-ai-manager` main `091b706`(MVP, 시험 34/34 PC-B·클라우드), ops 브랜치(BND-1 승인 기록). PC-B setup 10/10, 잠자기 끔(A9). V1: 시험 작업 TR-1·TR-2 사람 개입 없이 Done(126초). Codex Windows 읽기 차단·인자·UTF-8 문제 3건 수정. 다음: T1 임시 스케줄러로 V2~V5·V8 |
 | 사용자 | **JuAI Manager 설계 v1.0 확정 (12/25 12:10)** [설계](../architecture/JUAI_MANAGER.md) — v0.1~v0.3·B1·B2 통합. 독립 제품(O17), 모듈 구조·프로젝트 설정·`IAgent` 확장·권한 8층·상태/승인 이력(history 추가만), MVP 범위, V1~V12, C6d 적용 계획, 후속 분리(O18). 이력: [v0.1](../reviews/claude/2026-12-25_juai_manager_design.md) · [v0.2](../reviews/claude/2026-12-25_juai_manager_design_v0.2.md) · [B1·B2](../reviews/claude/2026-12-25_b1_b2_cli_result.md) · [v0.3](../reviews/claude/2026-12-25_juai_manager_design_v0.3.md). **대기: BND-1 묶음 승인 (R1·A1·A4~A10·T1)** |
