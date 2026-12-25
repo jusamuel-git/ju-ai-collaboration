@@ -9,6 +9,7 @@
 ## 대기 중
 | 담당 | 내용 |
 |---|---|
+| 사용자 | **JuAI Manager v0.2 + Phase 0 목록 (12/25)** [v0.2](../reviews/claude/2026-12-25_juai_manager_design_v0.2.md) — 5분 tick·연속 처리, 4중 중복 방지, 주체별 권한(ruleset·토큰 분리·사후 검사), 해시 승인 검증, 검토 묶음+예약 검토, 파괴 금지 복구·STOP. **대기: A1~A10 묶음 승인** |
 | 사용자 | **JuAI Manager 초기 설계 v0.1 (12/25)** [설계](../reviews/claude/2026-12-25_juai_manager_design.md) — 작업 스케줄러가 30분마다 깨우는 C# 콘솔. 단일 상태 기록자, 한 번에 1작업·작업별 worktree, 프로그램 검증(빌드·등급·근거), 저널 기반 재개, AI 별 쿨다운·일일 한도, G2 묶음 승인 + GitHub Issue 승인·알림. v2 검토 7항목 반영. **오늘 결정: M1~M7** |
 | ChatGPT | **협업 규칙 v2.0 역할 안 — Claude 독립 검토 (12/25)** [검토](../reviews/claude/2026-12-25_collab_v2_review.md) — 방향 동의(설계·검토, 구현·코드검토를 다른 회사 모델로 교차). 보완 7가지: 등급 지정·자동 상향, 근거 필수 칸, Codex 재실행 검증, 불일치 1회 반박 후 사용자, 브라우저 AI 깨우기(파일·예약), 실행자 1명·worktree, 자동 처리 범위 축소. 다음: ChatGPT 가 v2.0 문서화 |
 | 사용자 | **Claude Code 확인·CLI 설치 (12/25 10:55)** — VS Code 확장 `anthropic.claude-code` 2.1.356 정상(VS Code 재시작 후 Claude Code 패널·로그인 화면 표시, 12/23 당시 VS Code 미재시작으로 안 보였던 것으로 추정). 터미널용 CLI 2.1.358 공식 설치(`%USERPROFILE%\.local\bin`, 설치 프로그램이 PATH 를 안 넣어 사용자 PATH 에 추가). **남은 일: 사용자 로그인(Claude.ai 구독), Codex 로그인** |
